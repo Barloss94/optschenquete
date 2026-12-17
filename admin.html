@@ -11,11 +11,11 @@ button{cursor:pointer}button:disabled{opacity:.55;cursor:default}button:not(:dis
 footer{padding:28px 0;border-top:1px solid var(--line);text-align:center;font-size:12px;color:var(--muted)}
 @media(max-width:850px){.header-inner{height:auto;min-height:82px;padding:13px 0}.hero{padding-top:32px}}@media(max-width:480px){.site-header{padding:0 16px}.wordmark{gap:9px}.mark{width:44px;height:44px;font-size:24px}.wordmark strong{font-size:20px}.wordmark small{font-size:9px;letter-spacing:1.5px}.home-link{font-size:12px}}
 main{max-width:1180px;margin:0 auto;padding:0 20px 32px}.hero{padding-bottom:12px}.hero>p:last-child{font-size:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;margin:18px 0;min-width:0}#login{max-width:460px}#login label{display:block;font-size:13px;font-weight:600}
-input{background:#0c1523;color:var(--light);border:1px solid #536681;padding:13px 15px;border-radius:10px;width:100%;margin:6px 0 13px}button{border:1px solid var(--gold);background:var(--gold);padding:12px 16px;border-radius:10px;color:#081422;font-weight:800;margin:3px 4px 3px 0}#signout,#refresh,#tests{background:transparent;color:var(--gold);border-color:var(--line)}#clearTests{background:#392c25;color:#ffd2c9;border-color:#d18474}
+input{background:#0c1523;color:var(--light);border:1px solid #536681;padding:13px 15px;border-radius:10px;width:100%;margin:6px 0 13px}button{border:1px solid var(--gold);background:var(--gold);padding:12px 16px;border-radius:10px;color:#081422;font-weight:800;margin:3px 4px 3px 0}#signout,#refresh,#tests{background:transparent;color:var(--gold);border-color:var(--line)}#clearTests,#rankingClose{background:#392c25;color:#ffd2c9;border-color:#d18474}
 #report{white-space:pre-wrap;overflow-wrap:anywhere}#report .panel{background:#202c40}#report h3{margin-top:0}.metrics{display:flex;gap:16px;flex-wrap:wrap}.metric{background:linear-gradient(145deg,#223149,#121e30);border:1px solid #40536d;border-radius:16px;padding:18px;min-width:150px;flex:1}.metric strong{font-size:30px;color:var(--gold)}
 .moderation-entry{padding:14px;margin:12px 0;border:1px solid var(--line);border-radius:12px;white-space:normal}.moderation-answer{padding:13px;background:var(--panel2);border-left:4px solid #4d6586;margin:10px 0;border-radius:4px}.moderation-answer.pending{border-color:#e9a53e;background:#392c25}.moderation-answer.excluded{border-color:#d18474}.moderation-answer p{white-space:pre-wrap;overflow-wrap:anywhere}.moderation-answer button{padding:9px 12px;margin:4px 7px 4px 0;font-size:14px}.moderation-label{font-weight:700;color:var(--light)}details summary{cursor:pointer;padding:6px 0;font-weight:700}#allOpen{width:auto;accent-color:var(--gold)}.notice{padding:12px;border-radius:9px;background:#332e1f;color:#f4dfb0}.mutedBadge{font-size:13px;color:#e6b359}#status{color:var(--muted);overflow-wrap:anywhere}
 @media(max-width:600px){main{padding:0 16px 24px}.panel{padding:16px}.metrics{gap:10px}.metric{min-width:110px;padding:14px}#report .panel,#moderationPanel{padding:12px}}
-</style><link rel="icon" type="image/png" href="./optsch-logo.png"><link rel="stylesheet" href="./optsch-theme.css?v=20261217-blue"></head><body class="optsch-central"><header class="site-header"><div class="header-inner"><div class="wordmark"><img class="optsch-home-brand" src="./optsch-logo.png" alt="" width="76" height="76"><div><strong>OPTSCH</strong><small>COMPETITIES</small></div></div></div></header><main><p><a href="./">← Alle enquêtes</a> · <a href="./algemeen.html">Algemene enquête</a></p><section class="hero"><p class="eyebrow">Spelersonderzoek 2026</p><h1>Enquête<span>beheer</span></h1><p class="muted">Alleen voor OPTSCH-beheerders. De enquête is publiek; deze resultatenpagina niet.</p></section><section id="login" class="panel"><h2>Inloggen</h2><form id="loginform"><label>E-mailadres<input id="email" type="email" autocomplete="username" required></label><label>Wachtwoord<input id="password" type="password" autocomplete="current-password" required></label><button type="submit">Inloggen</button></form></section><section id="dashboard" class="panel" hidden><section class="panel" id="surveyControls"><h2>Enquêtes en reacties</h2><p class="muted">Wijzig de beschikbaarheid afzonderlijk. Bestaande inzendingen en de proefmodus blijven behouden.</p><div class="metrics"><div class="metric"><h3>Algemene spelersenquête</h3><p id="generalState" role="status">Status ophalen…</p><button id="generalToggle" type="button" disabled>Wijzigen</button></div><div class="metric"><h3>Ranking- en finaleevaluatie</h3><p id="rankingState" role="status">Status ophalen…</p><div aria-live="polite">Echte inzendingen<br><strong id="rankingCount">–</strong><p id="rankingTestCount" class="muted">Proefinzendingen: –</p></div><button id="rankingToggle" type="button" disabled>Wijzigen</button><p class="muted">Het aantal reacties is altijd zichtbaar voor beheerders. De inhoudelijke resultaten worden pas na definitieve sluiting vrijgegeven.</p><a href="./ranking/beheer.html">Ranking-beheer en resultaten</a></div></div><p id="availabilityMessage" role="status"></p><button id="refreshAvailability" type="button">Status en aantallen verversen</button></section><h2>Algemene spelersenquête</h2><div class="metrics"><div class="metric">Inzendingen algemene enquête<br><strong id="count">–</strong></div><div class="metric">Jaar<br><strong>2026</strong></div></div><p><a href="./algemeen.html?preview=1" target="_blank" rel="noopener">Open proefenquête (alleen beheerders)</a></p>
+</style><link rel="icon" type="image/png" href="./optsch-logo.png"><link rel="stylesheet" href="./optsch-theme.css?v=20261217-blue"></head><body class="optsch-central"><header class="site-header"><div class="header-inner"><div class="wordmark"><img class="optsch-home-brand" src="./optsch-logo.png" alt="" width="76" height="76"><div><strong>OPTSCH</strong><small>COMPETITIES</small></div></div></div></header><main><p><a href="./">← Alle enquêtes</a> · <a href="./algemeen.html">Algemene enquête</a></p><section class="hero"><p class="eyebrow">Spelersonderzoek 2026</p><h1>Enquête<span>beheer</span></h1><p class="muted">Alleen voor OPTSCH-beheerders. De enquête is publiek; deze resultatenpagina niet.</p></section><section id="login" class="panel"><h2>Inloggen</h2><form id="loginform"><label>E-mailadres<input id="email" type="email" autocomplete="username" required></label><label>Wachtwoord<input id="password" type="password" autocomplete="current-password" required></label><button type="submit">Inloggen</button></form></section><section id="dashboard" class="panel" hidden><section class="panel" id="surveyControls"><h2>Enquêtes en reacties</h2><p class="muted">Wijzig de beschikbaarheid afzonderlijk. Bestaande inzendingen en de proefmodus blijven behouden.</p><div class="metrics"><div class="metric"><h3>Algemene spelersenquête</h3><p id="generalState" role="status">Status ophalen…</p><button id="generalToggle" type="button" disabled>Wijzigen</button></div><div class="metric"><h3>Ranking- en finaleevaluatie</h3><p id="rankingState" role="status">Status ophalen…</p><div aria-live="polite">Echte inzendingen<br><strong id="rankingCount">–</strong><p id="rankingTestCount" class="muted">Proefinzendingen: –</p></div><button id="rankingToggle" type="button" disabled>Wijzigen</button><button id="rankingClose" type="button" hidden disabled>Definitief sluiten</button><p class="muted">Het aantal reacties is altijd zichtbaar voor beheerders. De inhoudelijke resultaten worden pas na definitieve sluiting vrijgegeven.</p><a href="./ranking/beheer.html">Ranking-beheer en resultaten</a></div></div><p id="availabilityMessage" role="status"></p><button id="refreshAvailability" type="button">Status en aantallen verversen</button></section><h2>Algemene spelersenquête</h2><div class="metrics"><div class="metric">Inzendingen algemene enquête<br><strong id="count">–</strong></div><div class="metric">Jaar<br><strong>2026</strong></div></div><p><a href="./algemeen.html?preview=1" target="_blank" rel="noopener">Open proefenquête (alleen beheerders)</a></p>
 <p><button id="live">Echte resultaten</button> <button id="tests">Testresultaten</button></p>
 <p><button id="refresh">Resultaten verversen</button> <button id="csv">Download anonieme CSV</button> <button id="clearTests" hidden>Testresultaten wissen</button> <button id="signout">Uitloggen</button></p>
 <p><button id="moderate">Controleer open antwoorden</button></p>
@@ -39,7 +39,7 @@ const {data:{session}}=await client.auth.getSession();
 if(!session)throw new Error("Je bent niet ingelogd.");
 const resp=await fetch(API+"?action="+mode,{headers:{Authorization:"Bearer "+session.access_token}});
 const data=await resp.json();if(!resp.ok)throw new Error(data.error||"Toegang geweigerd.");
-answers=data.answers;currentMode=mode;$("moderationPanel").hidden=true;$("moderate").textContent=(data.pending_count?"⚠ "+data.pending_count+" mogelijk ongepaste antwoorden te beoordelen":"✓ Geen automatische meldingen")+" – open antwoorden controleren";
+answers=data.answers;currentMode=mode;$("csv").disabled=false;$("moderate").disabled=false;$("moderationPanel").hidden=true;$("moderate").textContent=(data.pending_count?"⚠ "+data.pending_count+" mogelijk ongepaste antwoorden te beoordelen":"✓ Geen automatische meldingen")+" – open antwoorden controleren";
 $("login").hidden=true;$("dashboard").hidden=false;$("count").textContent=data.count;
 $("modeTitle").textContent=mode==="test-results"?"Testresultaten per vraag":"Echte resultaten per vraag";
 $("csv").textContent=mode==="test-results"?"Download test-CSV":"Download anonieme CSV";
@@ -57,7 +57,7 @@ $("report").append(section);
 });
 $("status").textContent="Resultaten bijgewerkt.";await loadAvailability();
 }
-$("loginform").onsubmit=async e=>{e.preventDefault();$("status").textContent="Bezig met inloggen…";const {error}=await client.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error)return showError(error);try{await query()}catch(e){showError(e);await client.auth.signOut()}};
+$("loginform").onsubmit=async e=>{e.preventDefault();$("status").textContent="Bezig met inloggen…";const {error}=await client.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error)return showError(error);try{await enterAdmin()}catch(e){showError(e);await client.auth.signOut()}};
 
 const openQuestions=new Set([6,9,11,13,15,20,23,24,25,26,27,28,29,30,31,32,33,34,35]);
 async function authenticatedCall(url,options={}){
@@ -70,9 +70,9 @@ const RANKING_API=API.replace(/optsch-survey$/,"ranking-evaluation");
 let generalOpen=null, rankingPhase=null, availabilityBusy=false, availabilitySerial=0;
 async function loadAvailability(){
  const seq=++availabilitySerial;
- $("generalToggle").disabled=true;$("rankingToggle").disabled=true;$("refreshAvailability").disabled=true;
+ $("generalToggle").disabled=true;$("rankingToggle").disabled=true;$("rankingClose").disabled=true;$("refreshAvailability").disabled=true;
  const [g,r]=await Promise.allSettled([authenticatedCall(API+"?action=status",{cache:"no-store"}),authenticatedCall(RANKING_API+"?action=admin-status",{cache:"no-store"})]);
- if(seq!==availabilitySerial)return;
+ if(seq!==availabilitySerial)return false;
  generalOpen=g.status==="fulfilled"&&typeof g.value.survey?.is_open==="boolean"?g.value.survey.is_open:null;
  rankingPhase=r.status==="fulfilled"?r.value.phase:null;
  const rankingData=r.status==="fulfilled"?r.value:null;
@@ -84,21 +84,46 @@ async function loadAvailability(){
  $("rankingToggle").textContent=rankingPhase==="open"?"Uitzetten":rankingPhase==="closed"?"Definitief gesloten":"Aanzetten";
  $("generalToggle").disabled=availabilityBusy||generalOpen===null;
  $("rankingToggle").disabled=availabilityBusy||!["draft","open","paused"].includes(rankingPhase);
+ $("rankingClose").hidden=!["open","paused"].includes(rankingPhase);
+ $("rankingClose").disabled=availabilityBusy||$("rankingClose").hidden;
  $("refreshAvailability").disabled=availabilityBusy;
+ return r.status==="fulfilled";
 }
 async function toggleAvailability(kind){
  if(availabilityBusy)return;
  const isGeneral=kind==="general", active=isGeneral?generalOpen:rankingPhase==="open";
  if(isGeneral?generalOpen===null:!["draft","open","paused"].includes(rankingPhase))return;
  if(!confirm((isGeneral?"Algemene enquête":"Ranking-evaluatie")+(active?" uitzetten?":" aanzetten?")))return;
- availabilityBusy=true;$("generalToggle").disabled=true;$("rankingToggle").disabled=true;$("refreshAvailability").disabled=true;
+ availabilityBusy=true;$("generalToggle").disabled=true;$("rankingToggle").disabled=true;$("rankingClose").disabled=true;$("refreshAvailability").disabled=true;
  try{
  await authenticatedCall((isGeneral?API+"?action=set-open":RANKING_API+"?action=transition"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(isGeneral?{is_open:!active}:{phase:active?"paused":"open"})});
  $("availabilityMessage").textContent=active?"Enquête uitgezet.":"Enquête aangezet.";
  }catch(e){$("availabilityMessage").textContent=e.message||"Wijziging mislukt."}
  finally{availabilityBusy=false;await loadAvailability()}
 }
+async function closeRanking(){
+ if(availabilityBusy||!["open","paused"].includes(rankingPhase))return;
+ if(!confirm("Ranking-enquête definitief sluiten? Dit is onomkeerbaar. Spelers kunnen geen nieuwe antwoorden meer insturen; de bestaande resultaten worden vrijgegeven."))return;
+ availabilityBusy=true;
+ for(const id of ["generalToggle","rankingToggle","rankingClose","refreshAvailability"])$(id).disabled=true;
+ try{
+  const result=await authenticatedCall(RANKING_API+"?action=transition",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phase:"closed"})});
+  if(result.phase!=="closed")throw Error("Definitieve sluiting kon niet worden bevestigd. Ververs de status.");
+  $("availabilityMessage").textContent="Ranking-enquête definitief gesloten. Je kunt de resultaten nu bekijken via Ranking-beheer en resultaten.";
+ }catch(e){$("availabilityMessage").textContent=e.message||"Definitieve sluiting mislukt."}
+ finally{availabilityBusy=false;await loadAvailability()}
+}
+async function enterAdmin(){
+ try{await query()}catch(e){
+  // General reporting must not prevent a verified Ranking admin from managing the survey.
+  if(!await loadAvailability())throw e;
+  $("login").hidden=true;$("dashboard").hidden=false;
+  answers=[];reviewEntries=[];$("report").replaceChildren();$("count").textContent="–";$("csv").disabled=true;$("moderate").disabled=true;$("moderationPanel").hidden=true;
+  $("status").textContent="Algemene resultaten konden niet worden geladen. Het Ranking-beheer is wel beschikbaar: "+(e.message||"");
+ }
+}
 $("generalToggle").onclick=()=>toggleAvailability("general");$("rankingToggle").onclick=()=>toggleAvailability("ranking");
+$("rankingClose").onclick=closeRanking;
 $("refreshAvailability").onclick=()=>loadAvailability();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("dashboard").hidden&&!availabilityBusy)loadAvailability()});
 
@@ -163,11 +188,11 @@ $("clearTests").onclick=async()=>{
   await query("test-results");$("status").textContent="Alle testinzendingen verwijderd.";
  }catch(e){showError(e)}
 };
-$("signout").onclick=async()=>{availabilitySerial++;$("rankingCount").textContent="–";$("rankingTestCount").textContent="Proefinzendingen: –";await client.auth.signOut();$("dashboard").hidden=true;$("login").hidden=false;$("status").textContent="Uitgelogd."};
+$("signout").onclick=async()=>{availabilitySerial++;answers=[];reviewEntries=[];$("report").replaceChildren();$("moderationList").replaceChildren();$("rankingCount").textContent="–";$("rankingTestCount").textContent="Proefinzendingen: –";await client.auth.signOut();$("dashboard").hidden=true;$("login").hidden=false;$("status").textContent="Uitgelogd."};
 $("csv").onclick=()=>{
 const headers=labels.map((l,i)=>"Vraag "+(i+1)+" - "+l);const clean=v=>'"'+String(v??"").replace(/^[=+@\-\t\r]/,"'$&").replace(/"/g,'""')+'"';
 const content="\ufeff"+[headers.map(clean).join(";"),...answers.map(a=>labels.map((_,i)=>clean(Array.isArray(a["q"+(i+1)])?a["q"+(i+1)].join(" | "):a["q"+(i+1)])).join(";"))].join("\r\n");
 const blob=new Blob([content],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),anchor=document.createElement("a");anchor.href=url;anchor.download=currentMode==="test-results"?"OPTSCH_spelersenquete_2026_TEST.csv":"OPTSCH_spelersenquete_2026_anoniem.csv";anchor.click();URL.revokeObjectURL(url);
 };
-const{data:{session}}=await client.auth.getSession();if(session){try{await query()}catch(e){showError(e)}}
+const{data:{session}}=await client.auth.getSession();if(session){try{await enterAdmin()}catch(e){showError(e)}}
 </script></body></html>
