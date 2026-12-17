@@ -20,8 +20,8 @@ main{max-width:800px;margin:auto;padding:0 20px 48px}.hero>p:not(.small){font-si
 .followup{margin:-6px 0 20px 14px;background:var(--panel);border-left:3px solid var(--gold)}.followup-meta{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);font-weight:700;margin-bottom:10px}
 .guideline{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:20px}.guideline strong{color:var(--gold)}.guideline p{color:var(--muted);font-size:14px;line-height:1.65;margin:8px 0 0}#send{width:100%;margin:0 0 28px}
 @media(max-width:480px){main{padding:0 16px 32px}.card{padding:17px}.choice{padding:9px 4px}.followup{margin-left:8px}}
-</style><link rel="icon" type="image/png" href="./optsch-logo.png"><link rel="stylesheet" href="./optsch-theme.css?v=20261217-blue"></head><body class="optsch-central"><header class="site-header"><div class="header-inner"><div class="wordmark"><img class="optsch-home-brand" src="./optsch-logo.png" alt="" width="76" height="76"><div><strong>OPTSCH</strong><small>COMPETITIES</small></div></div></div></header><main><section id="intro" class="hero"><div class="step">Spelersonderzoek 2026</div><h1>Jouw stem, <span>onze toekomst.</span></h1><p class="muted">Wat gaat goed bij OPTSCH, wat kan beter en wat zou jij graag toegevoegd zien? Deel jouw mening, ook als je minder vaak speelt. De enquête vraagt niet naar je naam, e-mailadres of PlayerID.</p><p class="small muted">Open antwoorden zijn optioneel · Geschatte invultijd 10–15 minuten</p>
-<div class="guideline"><strong>Respectvolle feedback</strong><p>Deze enquête gaat over OPTSCH als geheel, niet over individuele spelers. Kritische opmerkingen en verbeterideeën zijn welkom, maar noem liever geen namen. Antwoorden die bedoeld zijn om andere spelers persoonlijk aan te vallen, te beledigen of zwart te maken, worden niet meegenomen in de resultaten.</p></div><button id="startSurvey" class="btn" type="button" hidden>Start enquête</button></section><div id="state" class="status" role="status">Enquête controleren…</div><form id="survey" class="hidden" autocomplete="off" novalidate><div class="survey-progress"><div class="progress-label"><span id="stepName"></span><span id="stepNumber"></span></div><div id="progressTrack" class="progress-track" role="progressbar" aria-label="Voortgang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressBar"></div></div></div><h2 id="stepHeading" tabindex="-1"></h2><div id="fields"></div><div id="honeypot"><label>Website<input name="website" tabindex="-1"></label></div><p id="finalNotice" class="small muted" hidden>Na versturen kunnen antwoorden niet meer gewijzigd worden. Antwoorden kunnen mogelijk herkenbare details bevatten; noem liever geen namen.</p><div class="survey-nav"><button id="back" class="btn secondary" type="button">Vorige</button><button id="next" class="btn" type="submit">Volgende</button><button id="send" class="btn" type="submit" hidden>Antwoorden definitief insturen</button></div></form><footer class="small muted"><a href="./">Alle enquêtes</a> · OPTSCH · <a href="./admin.html">Beheer</a></footer></main><script>
+</style><link rel="icon" type="image/png" href="./optsch-logo.png"><link rel="stylesheet" href="./optsch-theme.css?v=20261217-blue"></head><body class="optsch-central"><header class="site-header"><div class="header-inner"><div class="wordmark"><img class="optsch-home-brand" src="./optsch-logo.png" alt="" width="76" height="76"><div><strong>OPTSCH</strong><small>COMPETITIES</small></div></div></div></header><main><section id="intro" class="hero"><div class="step">Spelersonderzoek 2026</div><h1>Jouw stem, <span>onze toekomst.</span></h1><p class="muted">Wat gaat goed bij OPTSCH, wat kan beter en wat zou jij graag toegevoegd zien? Deel jouw mening, ook als je minder vaak speelt. De enquête vraagt niet naar je naam, e-mailadres of PlayerID.</p><p class="small muted">Open antwoorden zijn optioneel · Geschatte invultijd 10–15 minuten</p><p class="small muted">Je antwoorden en laatst bezochte pagina worden automatisch tijdelijk in deze browser opgeslagen, zodat je later verder kunt gaan. Pas bij definitieve verzending worden de antwoorden verstuurd en wordt je lokale concept verwijderd. Op een gedeeld apparaat kunnen anderen met dezelfde browser het concept openen.</p>
+<div class="guideline"><strong>Respectvolle feedback</strong><p>Deze enquête gaat over OPTSCH als geheel, niet over individuele spelers. Kritische opmerkingen en verbeterideeën zijn welkom, maar noem liever geen namen. Antwoorden die bedoeld zijn om andere spelers persoonlijk aan te vallen, te beledigen of zwart te maken, worden niet meegenomen in de resultaten.</p></div><button id="startSurvey" class="btn" type="button" hidden>Start enquête</button></section><div id="state" class="status" role="status">Enquête controleren…</div><form id="survey" class="hidden" autocomplete="off" novalidate><div class="survey-progress"><div class="progress-label"><span id="stepName"></span><span id="stepNumber"></span></div><div id="progressTrack" class="progress-track" role="progressbar" aria-label="Voortgang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressBar"></div></div></div><p id="draftWarning" class="status small" role="status" hidden>Automatisch opslaan is niet beschikbaar in deze browser. Houd dit tabblad open totdat je de enquête hebt verstuurd.</p><h2 id="stepHeading" tabindex="-1"></h2><div id="fields"></div><div id="honeypot"><label>Website<input name="website" tabindex="-1"></label></div><p id="finalNotice" class="small muted" hidden>Na versturen kunnen antwoorden niet meer gewijzigd worden. Antwoorden kunnen mogelijk herkenbare details bevatten; noem liever geen namen.</p><div class="survey-nav"><button id="back" class="btn secondary" type="button">Vorige</button><button id="next" class="btn" type="submit">Volgende</button><button id="send" class="btn" type="submit" hidden>Antwoorden definitief insturen</button></div></form><footer class="small muted"><a href="./">Alle enquêtes</a> · OPTSCH · <a href="./admin.html">Beheer</a></footer></main><script>
 const BASE="https://lnlaqrljtwrxtfsyotnn.supabase.co/functions/v1/optsch-survey";
 const PREVIEW=new URLSearchParams(location.search).get("preview")==="1";
 let previewClient=null;
@@ -39,6 +39,7 @@ const FOLLOWUPS=[{"id":"q25","parent":"q5","values":["Ik speel minder vaak","Ik 
 function isFollowupActive(f,answers){const v=answers[f.parent];return (Array.isArray(v)?v:[v]).some(x=>f.values.includes(x));}
 const required=new Set([1,2,3,4,5,8,10,12,14,16,18,19,21,22]);
 const submitted="optsch_survey_2026_submitted";
+const DRAFT_KEY="optsch_survey_2026_draft"+(PREVIEW?"_preview":"");
 const state=document.getElementById("state"),form=document.getElementById("survey");
 const SECTIONS=[
  {title:"Jouw speelactiviteit",start:1,end:7,description:"Tel alle gespeelde toernooien en sessies mee. De periodes overlappen elkaar; een schatting mag."},
@@ -49,7 +50,44 @@ const SECTIONS=[
  {title:"Andere signalen",start:23,end:24}
 ];
 const $=id=>document.getElementById(id);
-let currentStep=0,busy=false;
+let currentStep=0,busy=false,finished=false;
+function localDone(){try{return !!localStorage.getItem(submitted)}catch{return false}}
+function clearDraft(){try{localStorage.removeItem(DRAFT_KEY)}catch{}}
+function saveDraft(){
+ if(finished||(!PREVIEW&&localDone()))return;
+ const answers={};
+ for(let n=1;n<=QUESTIONS.length;n++){
+  const controls=getControls(n),type=QUESTIONS[n-1][1];
+  answers["q"+n]=type.startsWith("multi")?controls.filter(el=>el.checked).map(el=>el.value):type==="single"?(controls.find(el=>el.checked)?.value||""):controls[0].value;
+ }
+ for(const f of FOLLOWUPS)if(isFollowupActive(f,answers))answers[f.id]=$(f.id).value;
+ try{
+  localStorage.setItem(DRAFT_KEY,JSON.stringify({version:1,step:currentStep,answers}));
+  $("draftWarning").hidden=true;
+ }catch{$("draftWarning").hidden=false}
+}
+function restoreDraft(){
+ let draft;
+ try{draft=JSON.parse(localStorage.getItem(DRAFT_KEY)||"null")}catch{return false}
+ if(!draft||draft.version!==1||!draft.answers||typeof draft.answers!=="object"||Array.isArray(draft.answers))return false;
+ for(let n=1;n<=QUESTIONS.length;n++){
+  const controls=getControls(n),type=QUESTIONS[n-1][1],value=draft.answers["q"+n];
+  if(type.startsWith("multi")){const selected=Array.isArray(value)?[...new Set(value.filter(v=>controls.some(c=>c.value===v)))].slice(0,type==="multi3"?3:controls.length):[];for(const c of controls)c.checked=selected.includes(c.value)}
+  else if(type==="single"){for(const c of controls)c.checked=c.value===value}
+  else if(typeof value==="string")controls[0].value=type==="text"?value.slice(0,3000):value;
+ }
+ for(const f of FOLLOWUPS)if(typeof draft.answers[f.id]==="string")$(f.id).value=draft.answers[f.id].slice(0,3000);
+ syncFollowups();
+ const target=Number.isInteger(draft.step)?Math.min(Math.max(0,draft.step),SECTIONS.length-1):0;
+ currentStep=target;
+ for(let i=0;i<target;i++)if(validatePage(i)){currentStep=i;break}
+ return true;
+}
+function complete(message){
+ finished=true;clearDraft();form.reset();
+ form.classList.add("hidden");state.classList.remove("hidden");$("intro").hidden=true;window.scrollTo(0,0);
+ state.textContent=message;
+}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function renderQuestion(n){
 const [label,type,options]=QUESTIONS[n-1],id="q"+n,req=required.has(n)?"required":"";
@@ -82,6 +120,7 @@ function showStep(index){
  $("send").hidden=!last;
  $("finalNotice").hidden=!last;
  syncFollowups();
+ saveDraft();
  $("stepHeading").focus({preventScroll:true});
  window.scrollTo(0,0);
 }
@@ -121,7 +160,7 @@ $("back").addEventListener("click",()=>{
  if(currentStep>0)showStep(currentStep-1);
  else{clearValidation();form.classList.add("hidden");$("intro").hidden=false;$("startSurvey").focus({preventScroll:true});window.scrollTo(0,0);}
 });
-form.addEventListener("input",()=>clearValidation());
+form.addEventListener("input",e=>{clearValidation();if(e.target.type!=="radio"&&e.target.type!=="checkbox"&&/^q\d+$/.test(e.target.name))saveDraft()});
 function selectedAnswersForBranches(){
  const a={};
  for(const parent of new Set(FOLLOWUPS.map(f=>f.parent))){
@@ -142,7 +181,7 @@ function syncFollowups(){
 }
 syncFollowups();
 async function init(){
- if(!PREVIEW && localStorage.getItem(submitted)){state.textContent="Je hebt deze enquête al ingevuld. Bedankt voor je deelname!";return;}
+ if(!PREVIEW && localDone()){complete("Je hebt deze enquête al ingevuld. Bedankt voor je deelname!");return;}
  try{
   const token=PREVIEW?await adminToken():null;
   const r=await fetch(BASE+"?action="+(PREVIEW?"preview-status":"status"),
@@ -157,6 +196,8 @@ async function init(){
     state.append(back);
   }else state.classList.add("hidden");
   $("startSurvey").hidden=false;
+  if(!PREVIEW&&localDone()){complete("Je hebt deze enquête al ingevuld. Bedankt voor je deelname!");return;}
+  if(restoreDraft())showStep(currentStep);
  }catch(error){
   state.textContent=PREVIEW?(error?.message||"Geen toegang tot de proefmodus."):"De enquête is tijdelijk niet beschikbaar. Probeer het later opnieuw.";
  }
@@ -168,10 +209,13 @@ form.addEventListener("change",e=>{
    if(checks.length>3){e.target.checked=false;alert("Kies maximaal 3 antwoorden.");}
  }
  syncFollowups();
+ if(/^q\d+$/.test(id))saveDraft();
 });
+window.addEventListener("storage",e=>{if(!PREVIEW&&e.key===submitted&&e.newValue&&!finished)complete("Je hebt deze enquête al ingevuld. Bedankt voor je deelname!");});
 form.addEventListener("submit",async e=>{
  e.preventDefault();
- if(busy)return;
+ if(busy||finished)return;
+ if(!PREVIEW&&localDone()){complete("Je hebt deze enquête al ingevuld. Bedankt voor je deelname!");return;}
  const error=validatePage(currentStep);
  if(error){showValidation(error);return;}
  if(currentStep<SECTIONS.length-1){showStep(currentStep+1);return;}
@@ -187,7 +231,7 @@ form.addEventListener("submit",async e=>{
      if(value)a[f.id]=value;
    }
  }
- busy=true;btn.disabled=true;$("back").disabled=true;btn.textContent="Versturen…";
+ saveDraft();busy=true;btn.disabled=true;$("back").disabled=true;btn.textContent="Versturen…";
  try{
   const token=PREVIEW?await adminToken():null;
   const response=await fetch(BASE+"?action="+(PREVIEW?"preview-submit":"submit"),{
@@ -195,9 +239,8 @@ form.addEventListener("submit",async e=>{
    body:JSON.stringify({answers:a,website:form.elements.website.value})
   });
   const data=await response.json();if(!response.ok||!data.ok)throw Error(data.error||"Versturen mislukt");
-  if(!PREVIEW)localStorage.setItem(submitted,"1");
-  form.classList.add("hidden");state.classList.remove("hidden");$("intro").hidden=true;window.scrollTo(0,0);
-  state.textContent=PREVIEW?"Proefantwoord succesvol opgeslagen. Het telt niet mee bij de echte antwoorden.":"Bedankt! Je antwoorden zijn anoniem ontvangen.";
+  if(!PREVIEW){try{localStorage.setItem(submitted,"1")}catch{}}
+  complete(PREVIEW?"Proefantwoord succesvol opgeslagen. Het telt niet mee bij de echte antwoorden.":"Bedankt! Je antwoorden zijn anoniem ontvangen.");
   if(PREVIEW){const link=document.createElement("a");link.href="./admin.html";link.textContent=" Terug naar beheer";state.append(link);}
  }catch(error){alert(error.message||"Er ging iets mis. Probeer opnieuw.");busy=false;btn.disabled=false;$("back").disabled=false;btn.textContent=PREVIEW?"Proefantwoord insturen":"Antwoorden definitief insturen";}
 });
