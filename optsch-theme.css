@@ -1,0 +1,33 @@
+/* Central OPTSCH identity, loaded only by umbrella pages. */
+body.optsch-central{background:radial-gradient(ellipse at 75% 0%,rgba(54,128,220,.17),transparent 42rem),linear-gradient(150deg,#111a2b,#0b111c 65%,#080d16);min-height:100vh}
+.optsch-central .optsch-sub-brand{display:inline-flex;align-items:center;gap:10px;min-width:0;color:var(--ink,#f2f5fa);text-decoration:none;font-size:13px;font-weight:800;letter-spacing:.045em}
+.optsch-central .optsch-sub-brand img{display:block;width:64px;height:64px;object-fit:contain;flex:none}
+.optsch-central .topbar{padding:10px 0;flex-wrap:wrap}
+.optsch-central .hero h1{color:#e0e7f2}
+.optsch-central :is(.panel,.auth-panel,.notice,.archive-panel,.note){box-shadow:0 6px 24px #0002}
+.optsch-central :is(a,button,input,select,textarea,summary):focus-visible{outline:2px solid #8ec9ff;outline-offset:3px}
+.optsch-central :is(input[type=checkbox],input[type=radio]){accent-color:#8ec9ff}
+.optsch-central .hero p:not(.eyebrow){color:var(--muted)}
+.optsch-central .hero h1 span{color:#8ec9ff}
+.optsch-central .topbar>a{font-weight:650}
+@media(max-width:540px){.optsch-central .optsch-sub-brand img{width:48px;height:48px}.optsch-central .optsch-sub-brand{font-size:11px}}
+
+/* Survey-specific layout, using the central OPTSCH brand and color tokens. */
+body.optsch-central{--ink:#f2f5fa}
+.optsch-central .site-header{max-width:1180px;margin:0 auto;padding:0 20px}
+.optsch-central .header-inner{height:auto;min-height:94px;padding:8px 0;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #34465f;gap:12px}
+.optsch-central .wordmark{display:flex;align-items:center;gap:12px;color:#f2f5fa;text-decoration:none;min-width:0}
+.optsch-central .wordmark strong{display:block;font-size:23px;letter-spacing:2px;line-height:1.35}
+.optsch-central .wordmark small{display:block;letter-spacing:2px;font-size:10px;color:#8ec9ff;line-height:1.4}
+.optsch-home-brand{display:block;width:76px;height:76px;object-fit:contain;flex-shrink:0}
+.optsch-central .home-link{color:#8ec9ff;font-size:13px;font-weight:650;text-align:right}
+.optsch-central .portal .optsch-home-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,300px);align-items:center;gap:26px;max-width:none;padding:38px 0 34px}
+.optsch-central .hero-copy{max-width:760px}.optsch-central .hero-copy>p:last-child{font-size:18px;line-height:1.7;color:var(--muted)}
+.optsch-hero-logo{width:100%;height:auto;max-width:300px;justify-self:center;filter:drop-shadow(0 10px 24px #0007)}
+.optsch-central .survey-card{box-shadow:inset 0 1px 0 #ffffff0d,0 8px 20px #0002}
+.optsch-central .survey-card .open-link{color:#081422;background:#8ec9ff;border-color:#8ec9ff}
+.optsch-central .survey-card .open-link[aria-disabled=true]{background:var(--panel);color:var(--muted);border-color:var(--line)}
+.optsch-central .choice:has(input:checked){border-color:#8ec9ff;background:#22334b}
+.optsch-central .hero h1{letter-spacing:-.03em}
+@media(max-width:620px){.optsch-central .portal .optsch-home-hero{grid-template-columns:1fr;gap:12px;padding:24px 0}.optsch-home-hero .optsch-hero-logo{grid-row:1;width:min(180px,50vw)}.optsch-home-brand{width:56px;height:56px}.optsch-central .header-inner{min-height:82px}.optsch-central .wordmark strong{font-size:19px}.optsch-central .wordmark small{font-size:9px;letter-spacing:1px}}
+@media(max-width:400px){.optsch-central .site-header{padding:0 16px}.optsch-central .wordmark{gap:7px}.optsch-home-brand{width:48px;height:48px}.optsch-central .home-link{font-size:12px}}
