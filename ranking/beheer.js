@@ -1,4 +1,15 @@
-import {overviewScores,toReportGrade,GROUPS,METHOD,buildFindings,buildComparisons,makeAnalysisExport,exportRows,responseRatio} from "./analyse.js?v=7";
+// Reporting is loaded only when requested. A failed report must never block status or closure.
+let overviewScores,toReportGrade,GROUPS,METHOD,buildFindings,buildComparisons,makeAnalysisExport,exportRows;
+const responseRatio=(count,population)=>Number.isInteger(count)&&count>=0&&Number.isInteger(population?.eligiblePlayers)&&population.eligiblePlayers>0?count/population.eligiblePlayers*100:null;
+async function ensureAnalysis(){
+ if(schema&&overviewScores)return;
+ const [s,a]=await Promise.all([
+  schema?Promise.resolve(schema):fetch("./vragen.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Vragenlijst niet gevonden.");return r.json()}),
+  import("./analyse.js?v=8")
+ ]);
+ schema=s;
+ ({overviewScores,toReportGrade,GROUPS,METHOD,buildFindings,buildComparisons,makeAnalysisExport,exportRows}=a);
+}
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2.108.1";
 const ROOT="https://lnlaqrljtwrxtfsyotnn.supabase.co",API=ROOT+"/functions/v1/ranking-evaluation";
 const client=createClient(ROOT,"sb_publishable_wXilWOoEC4fEBswRNtnWAw_MRQ0AooI",{auth:{detectSessionInUrl:false}});
@@ -7,7 +18,7 @@ const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className
 let phase="draft", mode="results", report=null, schema, serial=0, firstLoad=true, reports={}, tab="overview", population=null;
 function message(t,err=false){$("status").textContent=t;$("status").classList.toggle("error",err)}
 async function call(action,options={},group){const {data:{session}}=await client.auth.getSession();if(!session)throw Error("Log eerst in.");const url=API+"?action="+encodeURIComponent(action)+(group?"&group="+encodeURIComponent(group):"");const r=await fetch(url,{...options,credentials:"omit",referrerPolicy:"no-referrer",headers:{Authorization:"Bearer "+session.access_token,...(options.headers||{})}});const d=await r.json();if(!r.ok)throw Error(d.error||"Verwerking mislukt.");return d}
-function resetReport(){reports={};$("analysisExport").disabled=true;$("jsonExport").disabled=true;$("conclusions").replaceChildren(el("p","small","Nog geen vrijgegeven resultaten."));$("comparisons").replaceChildren(el("p","small","Nog geen vrijgegeven groepsresultaten."));report=null;$("csv").disabled=true;$("report").replaceChildren();$("reportInfo").textContent="";const host=$("overview");host.replaceChildren();if(schema)renderOverview({questions:[],test:mode==="test-results"});else host.hidden=true;}
+function resetReport(){reports={};$("analysisExport").disabled=true;$("jsonExport").disabled=true;$("conclusions").replaceChildren(el("p","small","Nog geen vrijgegeven resultaten."));$("comparisons").replaceChildren(el("p","small","Nog geen vrijgegeven groepsresultaten."));report=null;$("csv").disabled=true;$("report").replaceChildren();$("reportInfo").textContent="";const host=$("overview");host.replaceChildren();if(schema&&overviewScores)renderOverview({questions:[],test:mode==="test-results"});else host.hidden=true;}
 function renderResponseStatus(d){
  population=d.population??null;
  const n=population?.eligiblePlayers,real=responseRatio(d.count,population),test=responseRatio(d.test_count,population);
@@ -20,7 +31,7 @@ function renderResponseStatus(d){
  $("testResponseCount").textContent=d.test_count+" / "+(n??"—")+" · uitsluitend simulatie";
 }
 async function status(){const d=await call("admin-status");phase=d.phase;$("phase").textContent={draft:"Uit · concept",open:"Aan",paused:"Uit · gepauzeerd",closed:"Definitief gesloten"}[phase]||phase;$("count").textContent=d.count;$("tests").textContent=d.test_count;renderResponseStatus(d);$("open").hidden=!["draft","paused"].includes(phase);$("open").textContent=phase==="paused"?"Enquête opnieuw aanzetten":"Enquête aanzetten";$("pause").hidden=phase!=="open";$("close").hidden=!["open","paused"].includes(phase);$("phaseInfo").textContent=phase==="draft"?"De enquête is nog gesloten voor spelers. Test eerst de vragenlijst.":phase==="open"?"Spelers kunnen de enquête invullen. De inhoudelijke resultaten blijven afgeschermd.":phase==="paused"?"De enquête is tijdelijk uitgezet. Nieuwe inzendingen zijn geblokkeerd en de resultaten blijven afgeschermd.":"De enquête is definitief gesloten. De resultaten kunnen nu worden bekeken.";$("login").hidden=true;$("dash").hidden=false;}
-async function load(){const seq=++serial;resetReport();$("real").classList.toggle("secondary",mode!=="results");$("test").classList.toggle("secondary",mode!=="test-results");$("clear").hidden=mode!=="test-results";if(mode==="results"&&phase!=="closed"){$("reportInfo").textContent="Echte resultaten zijn pas beschikbaar na definitieve sluiting.";return}try{const selected=$("group").value;const d=await call(mode,{},selected);if(seq!==serial)return;report=d;reports[selected]=d;if(d.suppressed){$("reportInfo").textContent="Onvoldoende respondenten in deze groep of de vergelijkingsgroep. Resultaten afgeschermd.";await loadGroups(seq,selected);return}$("reportInfo").textContent=d.count+" respondenten · "+(d.test?"Proefresultaten":"Echte resultaten")+" · losse antwoorden per vraag";$("csv").disabled=false;render(d);renderConclusions(d);await loadGroups(seq,selected)}catch(e){if(seq===serial){$("reportInfo").textContent="Resultaten konden niet worden geladen: "+e.message;message(e.message,true)}}}
+async function load(){const seq=++serial;resetReport();$("real").classList.toggle("secondary",mode!=="results");$("test").classList.toggle("secondary",mode!=="test-results");$("clear").hidden=mode!=="test-results";if(mode==="results"&&phase!=="closed"){$("reportInfo").textContent="Echte resultaten zijn pas beschikbaar na definitieve sluiting.";return}try{await ensureAnalysis();if(seq!==serial)return;const selected=$("group").value;const d=await call(mode,{},selected);if(seq!==serial)return;report=d;reports[selected]=d;if(d.suppressed){$("reportInfo").textContent="Onvoldoende respondenten in deze groep of de vergelijkingsgroep. Resultaten afgeschermd.";await loadGroups(seq,selected);return}$("reportInfo").textContent=d.count+" respondenten · "+(d.test?"Proefresultaten":"Echte resultaten")+" · losse antwoorden per vraag";$("csv").disabled=false;render(d);renderConclusions(d);await loadGroups(seq,selected)}catch(e){if(seq===serial){$("reportInfo").textContent="Resultaten konden niet worden geladen: "+e.message;message(e.message,true)}}}
 function render(d){
  renderOverview(d);
  const host=$("report");host.replaceChildren();
@@ -139,7 +150,7 @@ function exportData(format){
  else downloadText("\ufeff"+exportRows(d).map(row=>row.map(csvCell).join(";")).join("\r\n"),filename+".csv","text/csv;charset=utf-8");
 }
 $("analysisExport").onclick=()=>exportData("csv");$("jsonExport").onclick=()=>exportData("json");
-async function enter(){schema??=await fetch("./vragen.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Vragenlijst niet gevonden.");return r.json()});await status();if(firstLoad){firstLoad=false;if(phase==="draft"||phase==="paused")mode="test-results"}message("");await load()}
+async function enter(){await status();if(firstLoad){firstLoad=false;if(phase==="draft"||phase==="paused")mode="test-results"}message("");await load()}
 $("loginForm").onsubmit=async e=>{e.preventDefault();$("loginButton").disabled=true;try{message("Bezig met inloggen…");const {error}=await client.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error)throw error;$("password").value="";await enter()}catch(err){message(err.message,true)}finally{$("loginButton").disabled=false}};
 $("refresh").onclick=()=>enter().catch(e=>message(e.message,true));
 $("real").onclick=()=>{mode="results";load()};$("test").onclick=()=>{mode="test-results";load()};$("group").onchange=()=>load();
