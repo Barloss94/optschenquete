@@ -15,7 +15,7 @@ input{background:#0c1523;color:var(--light);border:1px solid #536681;padding:13p
 #report{white-space:pre-wrap;overflow-wrap:anywhere}#report .panel{background:#202c40}#report h3{margin-top:0}.metrics{display:flex;gap:16px;flex-wrap:wrap}.metric{background:linear-gradient(145deg,#223149,#121e30);border:1px solid #40536d;border-radius:16px;padding:18px;min-width:150px;flex:1}.metric strong{font-size:30px;color:var(--gold)}
 .moderation-entry{padding:14px;margin:12px 0;border:1px solid var(--line);border-radius:12px;white-space:normal}.moderation-answer{padding:13px;background:var(--panel2);border-left:4px solid #4d6586;margin:10px 0;border-radius:4px}.moderation-answer.pending{border-color:#e9a53e;background:#392c25}.moderation-answer.excluded{border-color:#d18474}.moderation-answer p{white-space:pre-wrap;overflow-wrap:anywhere}.moderation-answer button{padding:9px 12px;margin:4px 7px 4px 0;font-size:14px}.moderation-label{font-weight:700;color:var(--light)}details summary{cursor:pointer;padding:6px 0;font-weight:700}#allOpen{width:auto;accent-color:var(--gold)}.notice{padding:12px;border-radius:9px;background:#332e1f;color:#f4dfb0}.mutedBadge{font-size:13px;color:#e6b359}#status{color:var(--muted);overflow-wrap:anywhere}
 @media(max-width:600px){main{padding:0 16px 24px}.panel{padding:16px}.metrics{gap:10px}.metric{min-width:110px;padding:14px}#report .panel,#moderationPanel{padding:12px}}
-</style><link rel="icon" type="image/png" href="./optsch-logo.png"><link rel="stylesheet" href="./optsch-theme.css?v=20261217-blue"></head><body class="optsch-central"><header class="site-header"><div class="header-inner"><div class="wordmark"><img class="optsch-home-brand" src="./optsch-logo.png" alt="" width="76" height="76"><div><strong>OPTSCH</strong><small>COMPETITIES</small></div></div></div></header><main><p><a href="./">← Alle enquêtes</a> · <a href="./algemeen.html">Algemene enquête</a></p><section class="hero"><p class="eyebrow">Spelersonderzoek 2026</p><h1>Enquête<span>beheer</span></h1><p class="muted">Alleen voor OPTSCH-beheerders. De enquête is publiek; deze resultatenpagina niet.</p></section><section id="login" class="panel"><h2>Inloggen</h2><form id="loginform"><label>E-mailadres<input id="email" type="email" autocomplete="username" required></label><label>Wachtwoord<input id="password" type="password" autocomplete="current-password" required></label><button type="submit">Inloggen</button></form></section><section id="dashboard" class="panel" hidden><section class="panel" id="surveyControls"><h2>Enquêtes aan- en uitzetten</h2><p class="muted">Wijzig de beschikbaarheid afzonderlijk. Bestaande inzendingen en de proefmodus blijven behouden.</p><div class="metrics"><div class="metric"><h3>Algemene spelersenquête</h3><p id="generalState" role="status">Status ophalen…</p><button id="generalToggle" type="button" disabled>Wijzigen</button></div><div class="metric"><h3>Ranking- en finaleevaluatie</h3><p id="rankingState" role="status">Status ophalen…</p><button id="rankingToggle" type="button" disabled>Wijzigen</button><p class="muted">Tijdelijk uitzetten geeft de resultaten niet vrij.</p><a href="./ranking/beheer.html">Ranking-beheer / definitief sluiten</a></div></div><p id="availabilityMessage" role="status"></p></section><div class="metrics"><div class="metric">Inzendingen<br><strong id="count">–</strong></div><div class="metric">Jaar<br><strong>2026</strong></div></div><p><a href="./algemeen.html?preview=1" target="_blank" rel="noopener">Open proefenquête (alleen beheerders)</a></p>
+</style><link rel="icon" type="image/png" href="./optsch-logo.png"><link rel="stylesheet" href="./optsch-theme.css?v=20261217-blue"></head><body class="optsch-central"><header class="site-header"><div class="header-inner"><div class="wordmark"><img class="optsch-home-brand" src="./optsch-logo.png" alt="" width="76" height="76"><div><strong>OPTSCH</strong><small>COMPETITIES</small></div></div></div></header><main><p><a href="./">← Alle enquêtes</a> · <a href="./algemeen.html">Algemene enquête</a></p><section class="hero"><p class="eyebrow">Spelersonderzoek 2026</p><h1>Enquête<span>beheer</span></h1><p class="muted">Alleen voor OPTSCH-beheerders. De enquête is publiek; deze resultatenpagina niet.</p></section><section id="login" class="panel"><h2>Inloggen</h2><form id="loginform"><label>E-mailadres<input id="email" type="email" autocomplete="username" required></label><label>Wachtwoord<input id="password" type="password" autocomplete="current-password" required></label><button type="submit">Inloggen</button></form></section><section id="dashboard" class="panel" hidden><section class="panel" id="surveyControls"><h2>Enquêtes en reacties</h2><p class="muted">Wijzig de beschikbaarheid afzonderlijk. Bestaande inzendingen en de proefmodus blijven behouden.</p><div class="metrics"><div class="metric"><h3>Algemene spelersenquête</h3><p id="generalState" role="status">Status ophalen…</p><button id="generalToggle" type="button" disabled>Wijzigen</button></div><div class="metric"><h3>Ranking- en finaleevaluatie</h3><p id="rankingState" role="status">Status ophalen…</p><div aria-live="polite">Echte inzendingen<br><strong id="rankingCount">–</strong><p id="rankingTestCount" class="muted">Proefinzendingen: –</p></div><button id="rankingToggle" type="button" disabled>Wijzigen</button><p class="muted">Het aantal reacties is altijd zichtbaar voor beheerders. De inhoudelijke resultaten worden pas na definitieve sluiting vrijgegeven.</p><a href="./ranking/beheer.html">Ranking-beheer en resultaten</a></div></div><p id="availabilityMessage" role="status"></p><button id="refreshAvailability" type="button">Status en aantallen verversen</button></section><h2>Algemene spelersenquête</h2><div class="metrics"><div class="metric">Inzendingen algemene enquête<br><strong id="count">–</strong></div><div class="metric">Jaar<br><strong>2026</strong></div></div><p><a href="./algemeen.html?preview=1" target="_blank" rel="noopener">Open proefenquête (alleen beheerders)</a></p>
 <p><button id="live">Echte resultaten</button> <button id="tests">Testresultaten</button></p>
 <p><button id="refresh">Resultaten verversen</button> <button id="csv">Download anonieme CSV</button> <button id="clearTests" hidden>Testresultaten wissen</button> <button id="signout">Uitloggen</button></p>
 <p><button id="moderate">Controleer open antwoorden</button></p>
@@ -67,25 +67,31 @@ async function authenticatedCall(url,options={}){
  const d=await r.json();if(!r.ok)throw Error(d.error||"Verwerking mislukt.");return d;
 }
 const RANKING_API=API.replace(/optsch-survey$/,"ranking-evaluation");
-let generalOpen=null, rankingPhase=null, availabilityBusy=false;
+let generalOpen=null, rankingPhase=null, availabilityBusy=false, availabilitySerial=0;
 async function loadAvailability(){
- $("generalToggle").disabled=true;$("rankingToggle").disabled=true;
+ const seq=++availabilitySerial;
+ $("generalToggle").disabled=true;$("rankingToggle").disabled=true;$("refreshAvailability").disabled=true;
  const [g,r]=await Promise.allSettled([authenticatedCall(API+"?action=status",{cache:"no-store"}),authenticatedCall(RANKING_API+"?action=admin-status",{cache:"no-store"})]);
+ if(seq!==availabilitySerial)return;
  generalOpen=g.status==="fulfilled"&&typeof g.value.survey?.is_open==="boolean"?g.value.survey.is_open:null;
  rankingPhase=r.status==="fulfilled"?r.value.phase:null;
+ const rankingData=r.status==="fulfilled"?r.value:null;
+ $("rankingCount").textContent=Number.isInteger(rankingData?.count)&&rankingData.count>=0?String(rankingData.count):"–";
+ $("rankingTestCount").textContent="Proefinzendingen: "+(Number.isInteger(rankingData?.test_count)&&rankingData.test_count>=0?String(rankingData.test_count):"–");
  $("generalState").textContent=generalOpen===null?"Status niet beschikbaar":generalOpen?"Aan · spelers kunnen invullen":"Uit · geen nieuwe inzendingen";
  $("rankingState").textContent={draft:"Uit · nog niet geopend",open:"Aan · spelers kunnen invullen",paused:"Uit · tijdelijk gepauzeerd",closed:"Definitief gesloten"}[rankingPhase]||"Status niet beschikbaar";
  $("generalToggle").textContent=generalOpen===true?"Uitzetten":"Aanzetten";
  $("rankingToggle").textContent=rankingPhase==="open"?"Uitzetten":rankingPhase==="closed"?"Definitief gesloten":"Aanzetten";
  $("generalToggle").disabled=availabilityBusy||generalOpen===null;
  $("rankingToggle").disabled=availabilityBusy||!["draft","open","paused"].includes(rankingPhase);
+ $("refreshAvailability").disabled=availabilityBusy;
 }
 async function toggleAvailability(kind){
  if(availabilityBusy)return;
  const isGeneral=kind==="general", active=isGeneral?generalOpen:rankingPhase==="open";
  if(isGeneral?generalOpen===null:!["draft","open","paused"].includes(rankingPhase))return;
  if(!confirm((isGeneral?"Algemene enquête":"Ranking-evaluatie")+(active?" uitzetten?":" aanzetten?")))return;
- availabilityBusy=true;$("generalToggle").disabled=true;$("rankingToggle").disabled=true;
+ availabilityBusy=true;$("generalToggle").disabled=true;$("rankingToggle").disabled=true;$("refreshAvailability").disabled=true;
  try{
  await authenticatedCall((isGeneral?API+"?action=set-open":RANKING_API+"?action=transition"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(isGeneral?{is_open:!active}:{phase:active?"paused":"open"})});
  $("availabilityMessage").textContent=active?"Enquête uitgezet.":"Enquête aangezet.";
@@ -93,6 +99,8 @@ async function toggleAvailability(kind){
  finally{availabilityBusy=false;await loadAvailability()}
 }
 $("generalToggle").onclick=()=>toggleAvailability("general");$("rankingToggle").onclick=()=>toggleAvailability("ranking");
+$("refreshAvailability").onclick=()=>loadAvailability();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("dashboard").hidden&&!availabilityBusy)loadAvailability()});
 
 async function loadModeration(){
  const isTest=currentMode==="test-results";
@@ -155,7 +163,7 @@ $("clearTests").onclick=async()=>{
   await query("test-results");$("status").textContent="Alle testinzendingen verwijderd.";
  }catch(e){showError(e)}
 };
-$("signout").onclick=async()=>{await client.auth.signOut();$("dashboard").hidden=true;$("login").hidden=false;$("status").textContent="Uitgelogd."};
+$("signout").onclick=async()=>{availabilitySerial++;$("rankingCount").textContent="–";$("rankingTestCount").textContent="Proefinzendingen: –";await client.auth.signOut();$("dashboard").hidden=true;$("login").hidden=false;$("status").textContent="Uitgelogd."};
 $("csv").onclick=()=>{
 const headers=labels.map((l,i)=>"Vraag "+(i+1)+" - "+l);const clean=v=>'"'+String(v??"").replace(/^[=+@\-\t\r]/,"'$&").replace(/"/g,'""')+'"';
 const content="\ufeff"+[headers.map(clean).join(";"),...answers.map(a=>labels.map((_,i)=>clean(Array.isArray(a["q"+(i+1)])?a["q"+(i+1)].join(" | "):a["q"+(i+1)])).join(";"))].join("\r\n");
