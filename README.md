@@ -4,7 +4,9 @@ Zelfstandige anonieme enquêtewebsite in de GitHub-repository `Barloss94/optsche
 
 ## Onderdelen
 
-- `index.html` – openbare enquête, 24 vragen, geen login.
+- `index.html` – centrale keuzepagina met actuele beschikbaarheid.
+- `algemeen.html` – algemene openbare enquête, 24 basisvragen, geen login.
+- `ranking/` – Ranking- en finaleevaluatie, met eigen beheer en resultaten.
 - `admin.html` – beveiligd resultatenoverzicht en anonieme CSV-export (bestaande Supabase-adminaccounts).
 - Supabase-project: **OPTSCH Ranking** (`lnlaqrljtwrxtfsyotnn`).
 - Nieuwe tabellen: `public.optsch_surveys` en `public.optsch_survey_responses`.
@@ -16,13 +18,7 @@ Bestaande Ranking-, OSC- en cashgametabellen zijn niet gewijzigd.
 
 Zet in GitHub onder **Settings > Pages** de branch `main` en de map `/(root)` aan om de statische website te publiceren. Controleer daarna de enquête en de adminpagina.
 
-De enquête staat **standaard op gesloten** (`is_open=false`). Na het testen kan een beheerder de enquête openen met een gerichte databasewijziging:
-
-```sql
-update public.optsch_surveys set is_open=true where survey_year=2026;
-```
-
-Om de enquête later te sluiten: `is_open=false`.
+Beheerders kunnen via `admin.html` beide enquêtes onafhankelijk aan- en uitzetten. Ranking kan ook via `ranking/beheer.html` tijdelijk worden gepauzeerd en heropend; definitieve sluiting is onomkeerbaar en geeft de echte resultaten vrij. De instellingen worden server-side gecontroleerd bij iedere echte inzending. De proefmodus blijft apart beschikbaar.
 
 ## Privacy en dubbele inzendingen
 
