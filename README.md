@@ -22,7 +22,7 @@ Beheerders kunnen via `admin.html` beide enquêtes onafhankelijk aan- en uitzett
 
 ## Privacy en dubbele inzendingen
 
-Er is geen login op de openbare enquête en er worden geen namen, e-mailadressen, PlayerID's of accountkoppelingen in de enquête opgeslagen. Browseropslag (`localStorage`) voorkomt normale herinzending in dezelfde browser. Dit is **geen sluitende dubbele-inzendingbeveiliging**: een andere browser of een privévenster omzeilt dit.
+Er is geen login op de openbare enquête en er worden geen namen, e-mailadressen, PlayerID's of accountkoppelingen in de enquête opgeslagen. Tijdens het invullen worden alle relevante conceptantwoorden en de laatst bezochte pagina automatisch lokaal in `localStorage` opgeslagen, apart per enquête en per openbare/proefmodus. Bij herladen of opnieuw openen wordt het concept hersteld; een mislukte inzending bewaart het concept, een geslaagde inzending verwijdert het. Andere gebruikers van dezelfde browser kunnen een onvoltooid concept openen. Een aparte voltooiingsmarkering voorkomt normale herinzending in dezelfde browser. Dit is **geen sluitende dubbele-inzendingbeveiliging**: een andere browser of een privévenster omzeilt dit.
 
 De resultaten zijn in de database afgeschermd van openbare Data API-toegang; alleen de Edge Function met gecontroleerde adminrechten kan antwoorden uitlezen.
 
