@@ -4,7 +4,7 @@ const SUPABASE_API_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const PUB = Deno.env.get("SUPABASE_ANON_KEY")!;
 const adminDb = createClient(SUPABASE_API_URL, SERVICE, {auth:{persistSession:false}});
-const cors = {"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization,apikey,content-type","Access-Control-Allow-Methods":"GET,POST,OPTIONS","Content-Type":"application/json"};
+const cors = {"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization,apikey,content-type","Access-Control-Allow-Methods":"GET,POST,OPTIONS","Content-Type":"application/json","Cache-Control":"no-store"};
 const reply=(data:unknown,status=200)=>new Response(JSON.stringify(data),{status,headers:cors});
 const FOLLOWUPS=[{"id":"q25","parent":"q5","values":["Ik speel minder vaak","Ik ben gestopt","Mijn deelname wisselt","Ik heb niet gespeeld"],"label":"Wat zou OPTSCH kunnen veranderen zodat je (weer) vaker zou willen spelen?"},{"id":"q26","parent":"q7","values":["Speeldagen","Aanvangstijden"],"label":"Welke speeldagen of starttijden zouden jou beter uitkomen?"},{"id":"q27","parent":"q7","values":["Kosten of inleg"],"label":"Welke verandering aan de kosten of inleg zou voor jou verschil maken?"},{"id":"q28","parent":"q7","values":["Pokerapp"],"label":"Wat werkt voor jou niet goed in de pokerapp en wat zou je liever zien?"},{"id":"q29","parent":"q8","values":["1 - Zeer ontevreden","2"],"label":"Wat moet OPTSCH als eerste verbeteren om jouw tevredenheid te vergroten?"},{"id":"q30","parent":"q10","values":["Negatief","Zeer negatief"],"label":"Wat kan er in de onderlinge sfeer verbeteren? Beschrijf situaties zonder spelers te noemen."},{"id":"q31","parent":"q12","values":["Eerlijkheid en transparantie","Regels"],"label":"Waarover wil je meer duidelijkheid, eerlijkheid of transparantie?"},{"id":"q32","parent":"q14","values":["Wisselend","Vaak onduidelijk of oneerlijk"],"label":"Bij welke regels of afspraken mis je duidelijkheid?"},{"id":"q33","parent":"q16","values":["1 - Zeer ontevreden","2"],"label":"Welke informatie mis je of ontvang je te laat?"},{"id":"q34","parent":"q18","values":["Meestal niet","Nee"],"label":"Hoe kan OPTSCH beter laten zien dat er naar spelers wordt geluisterd?"},{"id":"q35","parent":"q21","values":["Meer pokervarianten","Nieuwe toernooivormen","Bijzondere evenementen","Teamactiviteiten"],"label":"Welke concrete spelvariant, toernooivorm of activiteit zou je graag zien?"}];
 const questionIds = Array.from({length:35},(_,i)=>"q"+(i+1));
@@ -112,6 +112,14 @@ Deno.serve(async(req)=>{
     if(error) throw error;
     return reply({survey:action==="preview-status" ? {...data,is_open:true,preview:true} : data});
   }
+  if(req.method==="POST" && action==="set-open"){
+    if(!await isAdmin(req))return reply({error:"Geen beheerdersrechten"},403);
+    const b=await req.json();
+    if(typeof b?.is_open!=="boolean")return reply({error:"Ongeldige status"},400);
+    const {data,error}=await adminDb.from("optsch_surveys").update({is_open:b.is_open}).eq("survey_year",2026).select("id,title,survey_year,is_open").single();
+    if(error)throw error;
+    return reply({ok:true,survey:data});
+  }
   if(req.method==="POST" && (action==="submit" || action==="preview-submit")){
     const testing=action==="preview-submit";
     if(testing && !await isAdmin(req))return reply({error:"Geen beheerdersrechten"},403);
@@ -137,8 +145,14 @@ Deno.serve(async(req)=>{
     const {data:s,error:e}=await adminDb.from("optsch_surveys").select("id,is_open").eq("survey_year",2026).single();
     if(e||!s||(!testing&&!s.is_open))return reply({error:"De enquête is momenteel gesloten."},403);
     const auto_flags=reviewFlags(a,await loadServerOnlyNames());
-    const {error}=await adminDb.from(testing?"optsch_survey_test_responses":"optsch_survey_responses").insert({survey_id:s.id,answers:a,auto_flags});
-    if(error)throw error;
+    if(testing){
+      const {error}=await adminDb.from("optsch_survey_test_responses").insert({survey_id:s.id,answers:a,auto_flags});
+      if(error)throw error;
+    }else{
+      const {data,error}=await adminDb.rpc("optsch_survey_submit_open",{p_answers:a,p_flags:auto_flags});
+      if(error)throw error;
+      if(!data)return reply({error:"De enquête is momenteel gesloten."},403);
+    }
     return reply({ok:true,preview:testing},201);
   }
   if(req.method==="GET" && (action==="results"||action==="csv"||action==="test-results"||action==="moderation"||action==="test-moderation")){
