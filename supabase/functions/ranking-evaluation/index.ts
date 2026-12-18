@@ -1705,7 +1705,7 @@ Deno.serve(async req=>{
   if(action==="transition"&&req.method==="POST"){const body=await req.json();if(!["open","paused","closed"].includes(body?.phase))return reply({error:"Ongeldige status."},400);const {data,error}=await db.rpc("ranking_evaluation_transition",{p_phase:body.phase});if(error)throw error;if(!data)return reply({error:"Deze statuswijziging is niet toegestaan."},409);return reply({ok:true,phase:await phase()});}
   if(action==="clear-tests"&&req.method==="POST"){const {error}=await db.from("ranking_evaluation_responses").delete().eq("is_test",true);if(error)throw error;return reply({ok:true});}
   if((action==="results"||action==="test-results")&&req.method==="GET"){
-   const test=action==="test-results";if(!test&&await phase()!=="closed")return reply({error:"Echte resultaten zijn pas zichtbaar na definitieve sluiting."},403);
+   const test=action==="test-results";
    const group=new URL(req.url).searchParams.get("group")||"all";if(!["all","finalists","nonfinalists","team","nonteam"].includes(group))return reply({error:"Ongeldige selectie."},400);
    const rows:any[]=[];for(let i=0;;i+=250){const {data,error}=await db.from("ranking_evaluation_responses").select("answers").eq("is_test",test).order("id").range(i,i+249);if(error)throw error;rows.push(...(data||[]).map(r=>r.answers));if((data||[]).length<250)break;}
    return reply({...aggregate(rows,group,test),group,test});
