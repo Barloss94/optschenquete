@@ -18,7 +18,7 @@ Bestaande Ranking-, OSC- en cashgametabellen zijn niet gewijzigd.
 
 Zet in GitHub onder **Settings > Pages** de branch `main` en de map `/(root)` aan om de statische website te publiceren. Controleer daarna de enquête en de adminpagina.
 
-Beheerders kunnen via `admin.html` beide enquêtes onafhankelijk aan- en uitzetten. Ranking kan ook via `ranking/beheer.html` tijdelijk worden gepauzeerd en heropend; definitieve sluiting is onomkeerbaar en geeft de echte resultaten vrij. De instellingen worden server-side gecontroleerd bij iedere echte inzending. De proefmodus blijft apart beschikbaar.
+Beheerders kunnen via `admin.html` beide enquêtes onafhankelijk aan- en uitzetten. Ranking kan ook via `ranking/beheer.html` tijdelijk worden gepauzeerd en heropend; definitieve sluiting is onomkeerbaar. Beheerders kunnen samengevoegde echte resultaten al tijdens de openstelling of pauze bekijken; deze zijn voorlopig tot definitieve sluiting. De bestaande afscherming van kleine groepen en afzonderlijke vragen blijft gelden. De instellingen worden server-side gecontroleerd bij iedere echte inzending. De proefmodus blijft apart beschikbaar.
 
 ## Privacy en dubbele inzendingen
 
